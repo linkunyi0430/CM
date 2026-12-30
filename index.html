@@ -395,6 +395,67 @@
 
   .face-grid{ width:68%; }
   .fcard{ background:#fff; }
+
+  /* ===== Vintage poster theme ===== */
+  :root{ --bg:#f1e6cd; --panel:rgba(255,252,242,.72); --panel2:rgba(255,252,242,.92);
+    --line:rgba(122,84,40,.45); --gold:#a97b2f; --gold2:#7a1f1f;
+    --ink:#2e1d12; --muted:#71593d; --danger:#9c2b1e; }
+  body{ background:
+      radial-gradient(900px 500px at 50% -10%, rgba(169,123,47,.20), transparent 60%),
+      radial-gradient(700px 500px at 50% 115%, rgba(122,31,31,.14), transparent 60%),
+      repeating-linear-gradient(0deg, rgba(122,84,40,.035) 0 1px, transparent 1px 5px),
+      #f1e6cd !important; color:var(--ink); }
+  body::before{ opacity:.10; }
+  h1,.trick-head h2{ color:#3a2113; letter-spacing:.06em; }
+  .sub,.helper,.note,.copyright,.credit,.foot{ color:var(--muted); }
+  .eyebrow{ color:#7a1f1f; }
+  /* logos: one dark theatre band, same height, centred, gold divider */
+  .brand-row{ background:linear-gradient(180deg,#3d1a12,#2a110b);
+    border:1px solid #a97b2f; outline:3px double rgba(169,123,47,.65); outline-offset:-7px;
+    border-radius:6px; padding:20px 18px 16px;
+    display:flex; align-items:center; justify-content:center; gap:26px; }
+  .brand .logo-chip img{ height:46px; width:auto; max-width:42vw; object-fit:contain; }
+  .brand-side{ border-left:1px solid rgba(232,207,154,.55); padding-left:26px;
+    display:flex; align-items:center; }
+  .brand .mk-logo{ height:46px; width:auto; }
+  .presents{ text-align:center; color:#7a1f1f; font-family:Georgia,"Times New Roman",serif;
+    font-style:italic; letter-spacing:.10em; }
+  .presents .amp{ color:#a97b2f; }
+  .rule{ background:linear-gradient(90deg,transparent,#a97b2f,#7a1f1f,#a97b2f,transparent); }
+  .panel,.glass{ background:var(--panel) !important; border:1px solid var(--line) !important;
+    border-radius:6px; box-shadow:0 2px 0 rgba(122,84,40,.18), inset 0 0 0 3px rgba(255,252,242,.55);
+    backdrop-filter:none !important; }
+  .menu .card,.pcard{ background:rgba(255,252,242,.78) !important; border-color:var(--line) !important;
+    border-radius:6px; box-shadow:0 2px 0 rgba(122,84,40,.15); }
+  .menu .num{ color:#7a1f1f; font-family:Georgia,serif; }
+  .menu .arrow{ color:#a97b2f; }
+  .btn{ border-radius:6px; border:1px solid #7a5428; background:#fffaf0; color:#3a2113;
+    box-shadow:0 2px 0 rgba(122,84,40,.35); transition:transform .18s cubic-bezier(.34,1.56,.64,1); }
+  .btn:active{ transform:translateY(2px) scale(.985); box-shadow:none; }
+  .btn.primary{ background:linear-gradient(180deg,#8c2626,#6d1818); color:#f7ead0; border-color:#571010; }
+  .tabs button{ border-radius:6px 6px 0 0; }
+  .steps li{ border-color:var(--line); }
+  .steps li.active{ background:rgba(169,123,47,.16); border-color:#a97b2f; }
+  .progress{ background:rgba(122,84,40,.20); }
+  .progress i{ background:linear-gradient(90deg,#7a1f1f,#a97b2f); }
+  .reveal{ color:#7a1f1f; }
+  input[type="text"],input[type="number"]{ background:#fffdf6 !important; color:var(--ink) !important;
+    border:1px solid #7a5428 !important; border-radius:6px; }
+  .key{ background:#fffaf0; color:#3a2113; border:1px solid rgba(122,84,40,.5); border-radius:8px;
+    box-shadow:0 2px 0 rgba(122,84,40,.30); }
+  .key.op{ background:#e8d9b8; color:#7a1f1f; }
+  .key.eq{ background:linear-gradient(180deg,#8c2626,#6d1818); color:#f7ead0; }
+  .calc-display{ background:#2a110b; color:#f7ead0; border-radius:6px; }
+  .cal-day{ background:rgba(255,252,242,.85); color:var(--ink); border-color:var(--line); }
+  .g16{ background:rgba(255,252,242,.85); color:var(--ink); border-color:var(--line); }
+  .card-page{ background:radial-gradient(800px 600px at 50% 0%, #4a2015, #241009 70%) !important; }
+  .stage-prompt{ color:#f7ead0; }
+  .a2hs{ background:linear-gradient(165deg,#3d1a12,#241009) !important; color:#f7ead0; }
+  .topbar{ background:linear-gradient(180deg,#3d1a12,#2a110b); border:1px solid #a97b2f;
+    border-radius:6px; padding:10px 14px; }
+  .topbar .logo-chip img{ height:30px; width:auto; }
+  .topbar .mk-logo{ height:30px; }
+  .back{ color:#f7ead0; }
 </style>
 </head>
 <body>
