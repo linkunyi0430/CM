@@ -533,6 +533,14 @@
   .brand .mk-logo{ height:92px; }
   .brand-row{ align-items:center; gap:30px; }
   .topbar .logo-chip,.topbar .mk-logo,.topbar img{ display:none !important; }
+
+  .cal-grid{ position:relative; }
+  .cal-frame{ position:absolute; border:3px solid #e8cf9a; border-radius:20px;
+    box-shadow:0 0 22px rgba(232,207,154,.45), inset 0 0 18px rgba(232,207,154,.18);
+    pointer-events:none; z-index:2; }
+  .cal-day.sel{ background:linear-gradient(150deg,#e8cf9a,#c9a35c) !important; color:#1c1408 !important;
+    font-weight:800; }
+  .cal-day.center{ outline:3px solid #fff7e0 !important; outline-offset:-3px; }
 </style>
 </head>
 <body>
@@ -1226,7 +1234,7 @@ function calendarGame(){
     for (let d = 1; d <= dim; d++)
       cells += `<div class="cal-day ${sel.includes(d) ? "sel" : ""} ${d === center ? "center" : ""}" data-d="${d}">${d}</div>`;
     stage.innerHTML = `
-      <p class="stage-prompt">請觀眾任選九個日期：<b>三個一排、共三排</b>，九天都在同一個月，點九宮格<b>正中間</b>那一天。${center === null ? "" : `<br>表演者速算：中心 <b>${center} × 9</b> 就是總和，先說出來再揭曉。`}</p>
+      <p class="stage-prompt">請觀眾任選九個日期：<b>三個一排、共三排</b>，九天都在同一個月，點九宮格<b>正中間</b>那一天。</p>
       <div class="cal-head">
         <button class="cal-nav" id="calPrev">‹</button>
         <div class="ym">${y} 年 ${m + 1} 月</div>
@@ -1250,6 +1258,20 @@ function calendarGame(){
       }
       center = d; render();
     });
+    if (center !== null){
+      const grid = stage.querySelector(".cal-grid");
+      const tl = stage.querySelector(`.cal-day[data-d="${center - 8}"]`);
+      const br = stage.querySelector(`.cal-day[data-d="${center + 8}"]`);
+      if (grid && tl && br){
+        const f = document.createElement("div");
+        f.className = "cal-frame";
+        f.style.left = (tl.offsetLeft - 5) + "px";
+        f.style.top = (tl.offsetTop - 5) + "px";
+        f.style.width = (br.offsetLeft + br.offsetWidth - tl.offsetLeft + 10) + "px";
+        f.style.height = (br.offsetTop + br.offsetHeight - tl.offsetTop + 10) + "px";
+        grid.appendChild(f);
+      }
+    }
     if (center !== null) $("calReveal").onclick = () => {
       const sum = center * 9;
       $("calResult").innerHTML = `
