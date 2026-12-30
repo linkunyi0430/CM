@@ -879,8 +879,8 @@ Object.assign(TRICKS[8], {
     const n = Number(raw);
     if (!Number.isInteger(n) || n <= 0) return null;
     return n % 2 === 1
-      ? { big:"右手 5 元・左手 10 元", long:true, sub:"", sub3:"總和是奇數" }
-      : { big:"右手 10 元・左手 5 元", long:true, sub:"", sub3:"總和是偶數" };
+      ? { big:"右手 5 元<br>左手 10 元", long:true, sub:"", sub3:"總和是奇數" }
+      : { big:"右手 10 元<br>左手 5 元", long:true, sub:"", sub3:"總和是偶數" };
   }
 });
 Object.assign(TRICKS[9], {
