@@ -332,7 +332,7 @@
   .brand-row{ align-items:flex-end; }
   .logo-chip{ padding:0; border-radius:0; background:none; border:0; box-shadow:none; }
   .brand .logo-chip img{ width:118px; }
-  .mk-logo{ height:64px; width:auto; display:block; opacity:.96; }
+  .mk-logo{ height:64px; width:auto; display:block; opacity:.96; filter:none !important; }
   .presents{ margin-top:18px; color:var(--gold2); font-size:15px; letter-spacing:.14em; }
   .presents .amp{ color:var(--gold); margin:0 2px; }
   .brand h1{ margin-top:14px; }
@@ -1061,7 +1061,7 @@ function calendarGame(){
     for (let d = 1; d <= dim; d++)
       cells += `<div class="cal-day ${sel.includes(d) ? "sel" : ""} ${d === center ? "center" : ""}" data-d="${d}">${d}</div>`;
     stage.innerHTML = `
-      <p class="stage-prompt">任選九個日期：<b>三個一排、共三排</b>，九天都在同一個月。<br>點九宮格<b>正中間</b>那一天。</p>
+      <p class="stage-prompt">請觀眾任選九個日期：<b>三個一排、共三排</b>，九天都在同一個月，點九宮格<b>正中間</b>那一天。${center === null ? "" : `<br>表演者速算：中心 <b>${center} × 9</b> 就是總和，先說出來再揭曉。`}</p>
       <div class="cal-head">
         <button class="cal-nav" id="calPrev">‹</button>
         <div class="ym">${y} 年 ${m + 1} 月</div>
