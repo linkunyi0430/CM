@@ -546,6 +546,8 @@
   .brand-row{ justify-content:center; }
 
   .brand .mk-logo{ display:none !important; }
+
+  .reveal .big{ white-space:normal; line-height:1.35; }
 </style>
 </head>
 <body>
@@ -1076,7 +1078,7 @@ function tryReveal(){
   err.textContent = "";
   $("revealLead").textContent = current.revealLead;
   const big = $("revealBig");
-  big.textContent = r.big;
+  big.innerHTML = r.big;
   big.classList.toggle("long", !!r.long);
   $("revealSub").textContent = r.sub || "";
   $("revealSub3").textContent = r.sub3 || "";
